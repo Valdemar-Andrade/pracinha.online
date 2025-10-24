@@ -1,0 +1,280 @@
+<div class="dashboard-container">
+  <!-- Header com gestão de múltiplas vitrines -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="store-info">
+        <div class="store-icon">
+          <i class="fas fa-store"></i>
+        </div>
+        <div>
+          <h1>Minhas Vitrines</h1>
+          <p class="store-subtitle">Gerencie suas vitrines online</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="edit-btn" (click)="editStore()">
+          <i class="fas fa-edit"></i> Editar Vitrine
+        </button>
+        <button
+          class="edit-btn"
+          style="margin-top: 10px"
+          (click)="createNewStore()"
+        >
+          <i class="fas fa-plus"></i> Nova Vitrine&nbsp;&nbsp;
+        </button>
+      </div>
+    </div>
+
+    <!-- Seletor de vitrine atual -->
+    <div class="store-selector">
+      <label for="currentStore">Vitrine Atual:</label>
+      <select
+        id="currentStore"
+        [(ngModel)]="currentStoreId"
+        (change)="onStoreChange()"
+      >
+        <option *ngFor="let store of stores" [value]="store.id">
+          {{ store.name }} - {{ store.category }}
+        </option>
+      </select>
+    </div>
+
+    <br />
+
+    <div
+      style="display: flex; justify-content: space-between; align-items: center"
+    >
+      <button class="logout-btn" (click)="logout()">
+        <i class="fas fa-sign-out-alt"></i> Sair
+      </button>
+
+      <button class="temporary-btn" (click)="openTempStore()">
+        <i class="fas fa-bolt"></i> Criar Vitrine Temporária
+      </button>
+    </div>
+  </header>
+
+  <!-- Lista de vitrines -->
+  <section class="stores-section">
+    <div class="section-header">
+      <i class="fas fa-th-large"></i>
+      <h3>Minhas Vitrines</h3>
+    </div>
+
+    <div class="stores-grid">
+      <div
+        *ngFor="let store of stores"
+        class="store-card"
+        [class.active]="store.id === currentStoreId"
+      >
+        <div class="store-card-header">
+          <h4>{{ store.name }}</h4>
+          <span class="store-status" [class.active]="store.active">
+            {{ store.active ? "Ativa" : "Inativa" }}
+          </span>
+        </div>
+
+        <div class="store-card-body">
+          <p class="store-category">{{ store.category }}</p>
+          <p class="store-description-short">
+            {{
+              store.description.length > 60
+                ? (store.description | slice : 0 : 60) + "..."
+                : store.description
+            }}
+          </p>
+
+          <div class="store-stats">
+            <span class="stat">
+              <i class="fas fa-eye"></i> {{ store.visitsToday }}
+            </span>
+            <span class="stat">
+              <i class="fas fa-users"></i> {{ store.totalVisits }}
+            </span>
+          </div>
+        </div>
+
+        <div class="store-card-actions">
+          <button class="action-btn" (click)="switchStore(store.id)">
+            <i class="fas fa-exchange-alt"></i> Selecionar
+          </button>
+          <button class="action-btn edit" (click)="editStore()">
+            <i class="fas fa-edit"></i> Editar
+          </button>
+          <button class="action-btn delete" (click)="deleteStore(store.id)">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card para nova vitrine -->
+      <div class="store-card new-store-card" (click)="createNewStore()">
+        <div class="new-store-content">
+          <i class="fas fa-plus-circle"></i>
+          <h4>Criar Nova Vitrine</h4>
+          <p>Adicione uma nova vitrine à sua conta</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preview da vitrine atual -->
+  <section class="store-preview" *ngIf="currentStore">
+    <div class="preview-card">
+      <div class="preview-header">
+        <div class="store-badge">
+          <span class="badge-text">Vitrine Ativa</span>
+        </div>
+        <div class="store-meta">
+          <h2>{{ currentStore.name }}</h2>
+          <span class="category-tag">{{ currentStore.category }}</span>
+        </div>
+      </div>
+
+      <div class="preview-body">
+        <p class="store-description">{{ currentStore.description }}</p>
+
+        <div class="preview-actions">
+          <button
+            class="action-btn whatsapp-btn"
+            (click)="contactViaWhatsApp(currentStore.whatsapp)"
+          >
+            <i class="fab fa-whatsapp"></i>
+            <span>{{ currentStore.whatsapp }}</span>
+          </button>
+          <button
+            class="action-btn share-btn"
+            (click)="shareStore(currentStore)"
+          >
+            <i class="fas fa-share-alt"></i>
+            <span>Compartilhar</span>
+          </button>
+          <button class="action-btn view-btn" (click)="viewStore()">
+            <i class="fas fa-external-link-alt"></i>
+            <span>Visualizar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estatísticas da vitrine atual -->
+  <section class="stats-section" *ngIf="currentStore">
+    <div class="section-header">
+      <i class="fas fa-chart-line"></i>
+      <h3>Estatísticas da Vitrine</h3>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon today">
+          <i class="fas fa-eye"></i>
+        </div>
+        <div class="stat-content">
+          <span class="number">{{ currentStore.visitsToday }}</span>
+          <span class="label">Visitas Hoje</span>
+        </div>
+        <div class="stat-trend" *ngIf="currentStore.visitTrend > 0">
+          <i class="fas fa-arrow-up"></i>
+          <span>{{ currentStore.visitTrend }}%</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon total">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="stat-content">
+          <span class="number">{{ currentStore.totalVisits }}</span>
+          <span class="label">Visitas Totais</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon messages">
+          <i class="fas fa-comments"></i>
+        </div>
+        <div class="stat-content">
+          <span class="number">{{ currentStore.contactsReceived }}</span>
+          <span class="label">Contatos Recebidos</span>
+        </div>
+        <div class="stat-trend" *ngIf="currentStore.contactTrend > 0">
+          <i class="fas fa-arrow-up"></i>
+          <span>{{ currentStore.contactTrend }}%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Actions para vitrine atual -->
+  <section class="quick-actions" *ngIf="currentStore">
+    <div class="section-header">
+      <i class="fas fa-bolt"></i>
+      <h3>Ações Rápidas</h3>
+    </div>
+
+    <div class="actions-grid">
+      <button class="quick-action" (click)="addProduct(currentStore.id)">
+        <i class="fas fa-plus-circle"></i>
+        <span>Adicionar Produto</span>
+      </button>
+
+      <button class="quick-action" (click)="changeCover(currentStore.id)">
+        <i class="fas fa-image"></i>
+        <span>Alterar Capa</span>
+      </button>
+
+      <button class="quick-action" (click)="manageQrCode(currentStore.id)">
+        <i class="fas fa-qrcode"></i>
+        <span>Gerir QR Code</span>
+      </button>
+
+      <button class="quick-action" (click)="viewReports(currentStore.id)">
+        <i class="fas fa-chart-pie"></i>
+        <span>Relatórios Detalhados</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Dicas da IA -->
+  <section class="help-section">
+    <div class="section-header">
+      <i class="fas fa-robot"></i>
+      <h3>Dicas da IA</h3>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">
+          <i class="fas fa-bullhorn"></i>
+        </div>
+        <div class="tip-content">
+          <h4>Gerencie Múltiplas Vitrines</h4>
+          <p>Use vitrines diferentes para categorias ou públicos distintos.</p>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">
+          <i class="fas fa-sync-alt"></i>
+        </div>
+        <div class="tip-content">
+          <h4>Alternar Entre Vitrines</h4>
+          <p>
+            Clique em "Selecionar" para alternar rapidamente entre vitrines.
+          </p>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">
+          <i class="fas fa-analytics"></i>
+        </div>
+        <div class="tip-content">
+          <h4>Compare Estatísticas</h4>
+          <p>Monitore o desempenho de cada vitrine individualmente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

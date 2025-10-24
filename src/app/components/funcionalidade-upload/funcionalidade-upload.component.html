@@ -1,0 +1,33 @@
+<app-header></app-header>
+
+<!-- Upload Form -->
+<div class="upload-wrapper">
+  <div class="upload-card">
+    <h2 class="title">Importar Funcionalidades</h2>
+    <form (ngSubmit)="onUpload()" [formGroup]="uploadForm" class="form">
+      <label for="file" class="file-label">Ficheiro Excel (.xlsx):</label>
+      <input
+        type="file"
+        id="file"
+        class="file-input"
+        (change)="onFileChange($event)"
+        accept=".xlsx"
+        required
+      />
+      <button type="submit" [disabled]="!selectedFile" class="upload-btn">
+        Carregar Ficheiro
+      </button>
+    </form>
+
+    <!-- Mensagem de resposta do backend -->
+    <div
+      *ngIf="message"
+      [ngClass]="{
+        'success-message': uploadSuccess,
+        'error-message': uploadError
+      }"
+    >
+      {{ message }}
+    </div>
+  </div>
+</div>

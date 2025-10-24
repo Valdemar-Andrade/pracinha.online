@@ -1,0 +1,76 @@
+<app-header></app-header>
+
+<div class="container">
+  <h2>Gerenciar Grupos</h2>
+
+  <div class="form-group">
+    <input type="text" placeholder="Nome do grupo" [(ngModel)]="nomeGrupo" />
+    <input
+      type="text"
+      placeholder="Descrição (opcional)"
+      [(ngModel)]="descricaoGrupo"
+    />
+    <button (click)="cadastrarGrupo()">Cadastrar</button>
+  </div>
+
+  <div class="filters">
+    <input
+      type="text"
+      placeholder="🔍 Buscar grupo..."
+      [(ngModel)]="filtroBusca"
+      (input)="aplicarFiltros()"
+    />
+  </div>
+
+  <div *ngIf="loading">Sem Grupos para exibir</div>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="success">{{ successMessage }}</div>
+
+  <table *ngIf="!loading && gruposFiltrados.length > 0" class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Descrição</th>
+        <th style="text-align: center">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let grupo of getPaginaAtual()">
+        <td>{{ grupo.pkGrupo }}</td>
+        <td>{{ grupo.nome }}</td>
+        <td>{{ grupo.descricao || "—" }}</td>
+        <td class="actions">
+          <button class="edit-btn" (click)="editarGrupo(grupo)">
+            ✏️ Editar
+          </button>
+          <button class="delete-btn" (click)="excluirGrupo(grupo.pkGrupo)">
+            🗑️ Excluir
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="totalPaginas > 1" class="pagination">
+    <button
+      (click)="mudarPagina(paginaAtual - 1)"
+      [disabled]="paginaAtual === 1"
+    >
+      Anterior
+    </button>
+    <button
+      *ngFor="let pagina of [].constructor(totalPaginas); let i = index"
+      [class.active]="paginaAtual === i + 1"
+      (click)="mudarPagina(i + 1)"
+    >
+      {{ i + 1 }}
+    </button>
+    <button
+      (click)="mudarPagina(paginaAtual + 1)"
+      [disabled]="paginaAtual === totalPaginas"
+    >
+      Próxima
+    </button>
+  </div>
+</div>

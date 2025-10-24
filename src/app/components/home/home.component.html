@@ -1,0 +1,221 @@
+<div class="home-page">
+  <header class="home-header">
+    <div class="home-header-container">
+      <h1 class="home-logo">pracinha.<span>online</span></h1>
+      <nav class="home-nav">
+        <!-- Se logado → mostra Meu Painel e Sair -->
+        <ng-container *ngIf="isAuthenticated(); else loginBtn">
+          <a routerLink="/lojista/painel" class="home-nav-button secondary">
+            <i class="fas fa-user"></i> Meu Painel
+          </a>
+          <button class="logout-btn" (click)="logout()">
+            <i class="fas fa-sign-out-alt"></i> Sair
+          </button>
+        </ng-container>
+
+        <!-- Senão → mostra Entrar e Criar Vitrine -->
+        <ng-template #loginBtn>
+          <a routerLink="/login" class="home-nav-button secondary">
+            <i class="fas fa-sign-in-alt"></i> Entrar
+          </a>
+          <a routerLink="/cadastro" class="home-nav-button primary">
+            <i class="fas fa-store-alt"></i> Criar vitrine
+          </a>
+        </ng-template>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section - Foco na Simplicidade -->
+  <section class="home-hero">
+    <div class="home-hero-content">
+      <div class="home-hero-text">
+        <h1>
+          Seu negócio visível <strong>24 horas</strong> com um link simples
+        </h1>
+        <p class="home-subtitle">
+          Cadastre seus produtos em 2 minutos e ganhe uma vitrine digital
+          gratuita com link personalizado e QR Code para compartilhar
+        </p>
+
+        <div class="home-cta-container">
+          <a routerLink="/cadastro" class="home-cta-button">
+            <i class="fas fa-store-alt"></i> Criar minha vitrine gratuita
+          </a>
+          <div class="home-login-hint">
+            Já tem conta? <a routerLink="/login">Faça login aqui</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-hero-visual">
+        <div class="home-mobile-mockup">
+          <img
+            src="assets/images/hero-showcase.png"
+            alt="Vitrine no celular"
+            loading="lazy"
+          />
+          <div class="home-qr-code">
+            <img
+              src="assets/images/qr-code-example.png"
+              alt="QR Code exemplo"
+            />
+            <p>Scan me</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefícios - Ícones Simples -->
+  <section class="home-benefits">
+    <div class="home-container">
+      <h2 class="home-section-title">Tudo que você precisa para vender mais</h2>
+
+      <div class="home-benefits-grid">
+        <div class="home-benefit-card">
+          <div class="home-benefit-icon"><i class="fas fa-link"></i></div>
+          <h3>Link Personalizado</h3>
+          <p>sualoja.pracinha.online</p>
+        </div>
+
+        <div class="home-benefit-card">
+          <div class="home-benefit-icon"><i class="fas fa-qrcode"></i></div>
+          <h3>QR Code Gratuito</h3>
+          <p>Imprima e coloque no seu negócio</p>
+        </div>
+
+        <div class="home-benefit-card">
+          <div class="home-benefit-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Pronto no Celular</h3>
+          <p>Sem precisar de computador</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demonstração Simples -->
+  <section class="home-demo">
+    <div class="home-container">
+      <div class="home-demo-content">
+        <div class="home-demo-text">
+          <h2 class="home-section-title">
+            Feito para quem não entende de tecnologia
+          </h2>
+          <p>
+            Interface tão simples quanto o WhatsApp, mas com organização
+            profissional para seus produtos.
+          </p>
+          <ul class="home-demo-features">
+            <li>
+              <i class="fas fa-check-circle"></i> Adicione produtos em 3 cliques
+            </li>
+            <li><i class="fas fa-check-circle"></i> Alterações instantâneas</li>
+            <li>
+              <i class="fas fa-check-circle"></i> Sem mensalidades ou taxas
+              escondidas
+            </li>
+          </ul>
+
+          <div class="home-demo-actions">
+            <a routerLink="/cadastro" class="home-cta-button outline">
+              <i class="fas fa-store-alt"></i> Começar agora
+            </a>
+            <a routerLink="/login" class="home-login-link">
+              <i class="fas fa-sign-in-alt"></i> Acessar minha conta
+            </a>
+          </div>
+        </div>
+        <div class="home-demo-image">
+          <img
+            src="assets/images/demo-screenshot.png"
+            alt="Interface simples"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Depoimentos Reais -->
+  <section class="home-testimonials">
+    <div class="home-container">
+      <h2 class="home-section-title">Quem já usa recomenda</h2>
+
+      <div class="home-testimonials-grid">
+        <div class="home-testimonial-card">
+          <div class="home-testimonial-content">
+            <p class="home-testimonial-text">
+              "Antes anunciava só no WhatsApp, agora meus clientes veem tudo
+              organizado e minhas vendas aumentaram!"
+            </p>
+            <div class="home-author-info">
+              <div class="home-author-avatar" style="background-color: #ff6584">
+                M
+              </div>
+              <div class="home-author-details">
+                <span class="home-author-name">Maria Silva</span><br />
+                <span class="home-author-business">Doces Caseiros</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-testimonial-card">
+          <div class="home-testimonial-content">
+            <p class="home-testimonial-text">
+              "Meus clientes idosos conseguem ver meus produtos sem precisar do
+              WhatsApp, foi uma revolução!"
+            </p>
+            <div class="home-author-info">
+              <div class="home-author-avatar" style="background-color: #6c63ff">
+                J
+              </div>
+              <div class="home-author-details">
+                <span class="home-author-name">João Oliveira</span><br />
+                <span class="home-author-business">Hortifruti</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chamada Final -->
+  <section class="home-final-cta">
+    <div class="home-container">
+      <h2>Pronto para ter sua vitrine digital?</h2>
+      <p>Comece agora mesmo, é rápido e gratuito</p>
+      <div class="home-final-actions">
+        <a routerLink="/cadastro" class="home-cta-button large">
+          <i class="fas fa-store-alt"></i> Criar minha vitrine
+        </a>
+        <a routerLink="/login" class="home-cta-button large outline">
+          <i class="fas fa-sign-in-alt"></i> Acessar minha conta
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Simples -->
+  <footer class="home-footer">
+    <div class="home-container">
+      <div class="home-footer-content">
+        <div class="home-footer-brand">
+          <h3 class="home-logo">pracinha.<span>online</span></h3>
+          <p>Sua vitrine digital simples e gratuita</p>
+        </div>
+        <div class="home-footer-links">
+          <a routerLink="/cadastro">Criar vitrine</a>
+          <a routerLink="/login">Entrar</a>
+          <a routerLink="/under-construction">Termos de uso</a>
+          <a routerLink="/under-construction">Contato</a>
+        </div>
+      </div>
+      <div class="home-footer-copyright">
+        <p>© 2025 pracinha.online - Todos os direitos reservados</p>
+      </div>
+    </div>
+  </footer>
+</div>

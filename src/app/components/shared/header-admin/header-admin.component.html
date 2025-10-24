@@ -1,0 +1,19 @@
+<header class="admin-header">
+  <div class="logo">
+    <a
+      style="text-decoration: none; color: #fff"
+      routerLink="/security-management/funcionalidade-list"
+      ><h2>🛠️ Painel Administrativo</h2></a
+    >
+  </div>
+  <nav>
+    <a routerLink="/admin/aprovar-lojistas" routerLinkActive="active"
+      >Aprovar Lojistas</a
+    >
+    <a routerLink="/admin/categorias" routerLinkActive="active">Categorias</a>
+    <a routerLink="/admin/vitrines" routerLinkActive="active">Gerir Vitrines</a>
+    <a routerLink="/admin/relatorios" routerLinkActive="active">Relatórios</a>
+    <a routerLink="/admin/config" routerLinkActive="active">Configurações</a>
+  </nav>
+  <button class="logout-btn" (click)="logout()">🚪 Sair</button>
+</header>

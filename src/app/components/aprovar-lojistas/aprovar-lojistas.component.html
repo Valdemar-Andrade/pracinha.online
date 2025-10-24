@@ -1,0 +1,115 @@
+<app-header-admin></app-header-admin>
+
+<div class="container">
+  <h2>Aprovar Lojistas</h2>
+
+  <!-- Filtro -->
+  <div class="filters">
+    <input
+      type="text"
+      placeholder="🔍 Buscar por nome, loja ou WhatsApp..."
+      [(ngModel)]="filtro"
+      (input)="aplicarFiltro()"
+    />
+  </div>
+
+  <!-- Mensagens -->
+  <div *ngIf="errorMessage()" class="error">{{ errorMessage() }}</div>
+  <div *ngIf="successMessage()" class="success">{{ successMessage() }}</div>
+
+  <!-- Loading -->
+  <div *ngIf="loading()" class="loading">Carregando solicitações...</div>
+
+  <!-- Lista -->
+  <div *ngIf="!loading() && pagina().length === 0" class="empty">
+    Nenhuma solicitação pendente.
+  </div>
+
+  <div *ngIf="!loading() && pagina().length > 0" class="list">
+    <div
+      class="item"
+      *ngFor="let m of pagina(); trackBy: trackById"
+      (click)="toggleDetails(m)"
+    >
+      <div class="row-main">
+        <div class="avatar">{{ m.storeName[0] || m.name[0] || "L" }}</div>
+        <div class="info">
+          <h3>{{ m.storeName }}</h3>
+          <p>
+            <strong>Lojista:</strong> {{ m.name }}
+            <span class="sep">•</span>
+            <strong>WhatsApp:</strong> {{ m.whatsapp }}
+            <span class="sep" *ngIf="m.email">•</span>
+            <strong *ngIf="m.email">E-mail:</strong> {{ m.email || "—" }}
+          </p>
+          <small class="cat">Categoria: {{ m.category }}</small>
+        </div>
+
+        <div class="actions">
+          <button
+            class="approve"
+            (click)="aprovar(m); $event.stopPropagation()"
+          >
+            ✅ Aprovar
+          </button>
+          <button
+            class="reject"
+            (click)="rejeitar(m); $event.stopPropagation()"
+          >
+            ❌ Rejeitar
+          </button>
+        </div>
+      </div>
+
+      <div class="details" *ngIf="m._open">
+        <div class="detail-block">
+          <label>Descrição da Loja</label>
+          <p>{{ m.storeDescription || "—" }}</p>
+        </div>
+        <div class="detail-grid">
+          <div>
+            <label>Lojista</label>
+            <p>{{ m.name }}</p>
+          </div>
+          <div>
+            <label>WhatsApp</label>
+            <p>{{ m.whatsapp }}</p>
+          </div>
+          <div>
+            <label>E-mail</label>
+            <p>{{ m.email || "—" }}</p>
+          </div>
+          <div>
+            <label>Categoria</label>
+            <p>{{ m.category }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paginação -->
+  <div *ngIf="totalPaginas() > 1" class="pagination">
+    <button
+      (click)="mudarPagina(paginaAtual() - 1)"
+      [disabled]="paginaAtual() === 1"
+    >
+      Anterior
+    </button>
+
+    <button
+      *ngFor="let _p of [].constructor(totalPaginas()); let i = index"
+      [class.active]="paginaAtual() === i + 1"
+      (click)="mudarPagina(i + 1)"
+    >
+      {{ i + 1 }}
+    </button>
+
+    <button
+      (click)="mudarPagina(paginaAtual() + 1)"
+      [disabled]="paginaAtual() === totalPaginas()"
+    >
+      Próxima
+    </button>
+  </div>
+</div>

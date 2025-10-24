@@ -1,0 +1,75 @@
+<app-header></app-header>
+
+<div class="page-wrapper">
+  <h2 class="page-title">Funcionalidades Importadas</h2>
+
+  <div class="container">
+    <h2>Lista de Funcionalidades</h2>
+
+    <!-- Filtros -->
+    <div class="filters">
+      <input
+        type="text"
+        placeholder="🔍 Buscar por nome ou descrição..."
+        [(ngModel)]="filtroBusca"
+        (input)="aplicarFiltros()"
+      />
+    </div>
+
+    <div *ngIf="loading" class="loading">Carregando...</div>
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+    <div
+      *ngIf="!loading && funcionalidadesFiltradas.length > 0"
+      class="func-list"
+    >
+      <div *ngFor="let func of funcionalidadesPagina" class="func-item">
+        <div class="func-main">
+          <div class="func-id">#{{ func.pkFuncionalidade }}</div>
+          <div class="func-info">
+            <h3>{{ func.designacao }}</h3>
+            <p>{{ func.descricao || "Sem descrição" }}</p>
+            <small class="url">URL: {{ func.url || "Não definida" }}</small>
+          </div>
+        </div>
+        <div class="func-meta">
+          <span class="tipo">{{ func.fkTipoFuncionalidade.designacao }}</span>
+          <span class="app">{{ func.app.nome }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      *ngIf="!loading && funcionalidadesFiltradas.length === 0"
+      class="empty"
+    >
+      Nenhuma funcionalidade encontrada.
+    </div>
+
+    <!-- Paginação -->
+    <div *ngIf="totalPaginas > 1" class="pagination">
+      <button
+        (click)="mudarPagina(paginaAtual - 1)"
+        [disabled]="paginaAtual === 1"
+      >
+        Anterior
+      </button>
+
+      <span *ngFor="let pagina of [].constructor(totalPaginas); let i = index">
+        <button
+          [class.active]="paginaAtual === i + 1"
+          (click)="mudarPagina(i + 1)"
+        >
+          {{ i + 1 }}
+        </button>
+      </span>
+
+      <button
+        (click)="mudarPagina(paginaAtual + 1)"
+        [disabled]="paginaAtual === totalPaginas"
+      >
+        Próxima
+      </button>
+    </div>
+  </div>
+</div>

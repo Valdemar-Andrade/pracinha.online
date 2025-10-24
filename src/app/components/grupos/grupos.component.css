@@ -1,0 +1,354 @@
+.top-header {
+  background-color: #1e293b;
+  padding: 15px;
+  color: white;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.nav-container {
+  display: inline-block;
+}
+
+.navbar {
+  background-color: #334155;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.nav-list {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.nav-list>li {
+  position: relative;
+}
+
+.dropdown-toggle {
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  display: block;
+  cursor: pointer;
+}
+
+.dropdown-content,
+.dropdown-submenu-content {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #475569;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  min-width: 220px;
+  z-index: 1;
+}
+
+.dropdown-content a,
+.dropdown-submenu-content a {
+  padding: 10px;
+  color: white;
+  text-decoration: none;
+  display: block;
+  white-space: nowrap;
+}
+
+.dropdown:hover>.dropdown-content {
+  display: flex;
+}
+
+.dropdown-submenu {
+  position: relative;
+}
+
+.dropdown-submenu:hover>.dropdown-submenu-content {
+  display: flex;
+  left: 100%;
+  top: 0;
+  position: absolute;
+}
+
+
+.container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+h2 {
+  margin: 18px 0 14px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: .2px;
+  color: #111827;
+}
+
+/* ====== Formulário de Cadastro ====== */
+.form-group {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  border: 1px solid #eef2f7;
+  margin-bottom: 14px;
+}
+
+.form-group input[type="text"] {
+  flex: 1 1 260px;
+  min-width: 220px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  font-size: 0.95rem;
+}
+
+.form-group input[type="text"]:focus {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.25);
+  background: #fff;
+}
+
+.form-group button {
+  height: 44px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter .15s ease, transform .05s ease;
+}
+
+.form-group button:hover {
+  filter: brightness(1.06);
+}
+
+.form-group button:active {
+  transform: translateY(1px);
+}
+
+/* ====== Filtro (busca) ====== */
+.filters {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0 16px;
+}
+
+.filters input[type="text"] {
+  width: clamp(300px, 48vw, 560px);
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  padding: 0 12px;
+  font-size: 0.95rem;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.filters input[type="text"]:focus {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.25);
+}
+
+/* ====== Mensagens ====== */
+.loading {
+  color: #374151;
+  font-size: 0.95rem;
+}
+
+.error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin: 8px 0 0;
+}
+
+.success {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin: 8px 0 0;
+}
+
+/* ====== Tabela ====== */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  /* linhas “flutuantes” */
+}
+
+.table thead th {
+  text-align: left;
+  font-size: 0.85rem;
+  color: #6b7280;
+  font-weight: 700;
+  padding: 10px 14px;
+}
+
+.table tbody tr {
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eef2f7;
+  transition: transform .06s ease, box-shadow .2s ease;
+}
+
+.table tbody tr:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
+}
+
+.table td {
+  padding: 12px 14px;
+  color: #111827;
+  font-size: 0.95rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.table td:first-child {
+  border-radius: 12px 0 0 12px;
+  color: #374151;
+  font-weight: 600;
+  width: 90px;
+}
+
+.table td:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+/* ====== Paginação ====== */
+.pagination {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin: 18px 0 10px;
+  flex-wrap: wrap;
+}
+
+.pagination button {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, transform .05s ease;
+}
+
+.pagination button:hover {
+  background: #f9fafb;
+}
+
+.pagination button.active {
+  border-color: #60a5fa;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ====== Responsividade ====== */
+@media (max-width: 720px) {
+  .form-group {
+    padding: 12px;
+  }
+
+  .form-group input[type="text"] {
+    flex: 1 1 100%;
+  }
+
+  .filters input[type="text"] {
+    width: 100%;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-radius: 12px;
+  }
+
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border: none;
+    padding: 10px 12px;
+  }
+
+  .table td:first-child {
+    background: #f9fafb;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .table td:last-child {
+    border-radius: 0 0 12px 12px;
+  }
+}
+
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 5px 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  border-radius: 4px;
+}
+
+.edit-btn {
+  background-color: #3498db;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: #2980b9;
+}
+
+.delete-btn {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #c0392b;
+}

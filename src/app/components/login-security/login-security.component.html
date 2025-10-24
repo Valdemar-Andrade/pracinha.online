@@ -1,0 +1,66 @@
+<header class="top-header">
+  <h1>pracinha.online | Módulo de Segurança</h1>
+</header>
+
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="brand">
+      <div class="logo">🔐</div>
+      <div class="text">
+        <h2>Módulo de Segurança</h2>
+        <p>Acesso administrativo</p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" novalidate>
+      <div class="field">
+        <label>Usuário</label>
+        <input
+          type="text"
+          [(ngModel)]="username"
+          name="username"
+          placeholder="ex.: admin.root"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label>Senha</label>
+        <div class="password-box">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            required
+          />
+          <button
+            type="button"
+            class="toggle"
+            (click)="showPassword = !showPassword"
+            aria-label="Mostrar/ocultar senha"
+          >
+            {{ showPassword ? "🙈" : "👁️" }}
+          </button>
+        </div>
+      </div>
+
+      <button class="login-btn" type="submit" [disabled]="loading">
+        {{ loading ? "Entrando..." : "Entrar" }}
+      </button>
+
+      <div *ngIf="errorMessage" class="error">
+        {{ errorMessage }}
+      </div>
+    </form>
+
+    <div class="footnote">
+      <small>
+        Acesso reservado a ROOT/ADMIN do módulo. Pedidos de conta de lojista são
+        feitos no pracinha.online e aparecem aqui para aprovação.
+      </small>
+    </div>
+  </div>
+</div>

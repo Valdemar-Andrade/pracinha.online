@@ -1,0 +1,85 @@
+<app-header></app-header>
+
+<div class="container">
+  <h2>Gerenciar Contas</h2>
+
+  <!-- Formulário -->
+  <div class="form-group">
+    <input type="text" placeholder="Nome" [(ngModel)]="nome" />
+    <input type="text" placeholder="Username" [(ngModel)]="username" />
+    <input type="password" placeholder="Senha" [(ngModel)]="senha" />
+    <select [(ngModel)]="role">
+      <option value="ADMIN">Administrador</option>
+      <option value="ROOT">Root</option>
+    </select>
+    <button (click)="salvarConta()">
+      {{ editandoId ? "Atualizar" : "Cadastrar" }}
+    </button>
+  </div>
+
+  <!-- Filtro -->
+  <div class="filters">
+    <input
+      type="text"
+      placeholder="🔍 Buscar por nome"
+      [(ngModel)]="filtroBusca"
+      (input)="aplicarFiltros()"
+    />
+  </div>
+
+  <!-- Mensagens -->
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="success">{{ successMessage }}</div>
+
+  <!-- Tabela -->
+  <table *ngIf="!loading && contasFiltradas.length > 0" class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Username</th>
+        <th>Role</th>
+        <th style="text-align: center">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let conta of getPaginaAtual()">
+        <td>{{ conta.pkConta }}</td>
+        <td>{{ conta.nome }}</td>
+        <td>{{ conta.username || "—" }}</td>
+        <td>{{ conta.role }}</td>
+        <td class="actions">
+          <button class="edit-btn" (click)="editarConta(conta)">
+            ✏️ Editar
+          </button>
+          <button class="delete-btn" (click)="excluirConta(conta.pkConta)">
+            🗑️ Excluir
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Paginação -->
+  <div *ngIf="totalPaginas > 1" class="pagination">
+    <button
+      (click)="mudarPagina(paginaAtual - 1)"
+      [disabled]="paginaAtual === 1"
+    >
+      Anterior
+    </button>
+    <button
+      *ngFor="let pagina of [].constructor(totalPaginas); let i = index"
+      [class.active]="paginaAtual === i + 1"
+      (click)="mudarPagina(i + 1)"
+    >
+      {{ i + 1 }}
+    </button>
+    <button
+      (click)="mudarPagina(paginaAtual + 1)"
+      [disabled]="paginaAtual === totalPaginas"
+    >
+      Próxima
+    </button>
+  </div>
+</div>

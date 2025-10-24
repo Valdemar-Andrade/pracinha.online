@@ -1,0 +1,547 @@
+<div class="register-page">
+  <main class="register-main">
+    <div class="register-card">
+      <div class="card-header">
+        <h1><i class="fas fa-store-alt"></i> Criar minha vitrine</h1>
+        <p class="subtitle">Preencha seus dados e nossa IA vai te ajudar</p>
+      </div>
+
+      <form
+        class="register-form"
+        (ngSubmit)="onSubmit()"
+        [formGroup]="cadastroForm"
+      >
+        <!-- Passo 1 - Dados Pessoais -->
+        <div class="form-step" [class.active]="currentStep === 1">
+          <div
+            class="form-group"
+            [class.error]="
+              f['name'].invalid && (f['name'].touched || f['name'].dirty)
+            "
+          >
+            <label for="name">
+              <i class="fas fa-user"></i> Seu nome completo*
+            </label>
+            <input
+              type="text"
+              id="name"
+              formControlName="name"
+              placeholder="Ex: Maria da Silva"
+            />
+
+            <div
+              class="error-message"
+              *ngIf="
+                f['name'].invalid && (f['name'].touched || f['name'].dirty)
+              "
+            >
+              <span *ngIf="f['name'].errors?.['required']"
+                >Campo obrigatório</span
+              >
+              <span *ngIf="f['name'].errors?.['minlength']"
+                >Mínimo 3 caracteres</span
+              >
+            </div>
+          </div>
+
+          <div
+            class="form-group"
+            [class.error]="
+              f['whatsapp'].invalid &&
+              (f['whatsapp'].touched || f['whatsapp'].dirty)
+            "
+          >
+            <label for="whatsapp">
+              <i class="fab fa-whatsapp"></i> Número do WhatsApp* Onde seus
+              clientes vão te chamar
+            </label>
+            <input
+              type="tel"
+              id="whatsapp"
+              formControlName="whatsapp"
+              (input)="formatWhatsApp($event)"
+              placeholder="923XXXXXX"
+            />
+
+            <div
+              class="error-message"
+              *ngIf="
+                f['whatsapp'].invalid &&
+                (f['whatsapp'].touched || f['whatsapp'].dirty)
+              "
+            >
+              <span *ngIf="f['whatsapp'].errors?.['required']"
+                >Campo obrigatório</span
+              >
+              <span *ngIf="f['whatsapp'].errors?.['pattern']"
+                >Formato inválido</span
+              >
+            </div>
+          </div>
+
+          <!-- Campo para senha de login -->
+          <div
+            class="form-group"
+            [class.error]="
+              f['password'].invalid &&
+              (f['password'].touched || f['password'].dirty)
+            "
+          >
+            <label for="password">
+              <i class="fas fa-lock"></i> Senha de acesso*
+            </label>
+            <input
+              type="password"
+              id="password"
+              formControlName="password"
+              placeholder="Digite uma senha segura"
+            />
+            <div
+              class="error-message"
+              *ngIf="
+                f['password'].invalid &&
+                (f['password'].touched || f['password'].dirty)
+              "
+            >
+              <span *ngIf="f['password'].errors?.['required']"
+                >Campo obrigatório</span
+              >
+              <span *ngIf="f['password'].errors?.['minlength']">
+                Mínimo 6 caracteres
+              </span>
+              <span *ngIf="f['password'].errors?.['pattern']">
+                Deve conter letras e números
+              </span>
+            </div>
+            <div
+              class="password-strength"
+              *ngIf="f['password'].value && !f['password'].errors?.['required']"
+            >
+              <div class="strength-bar" [class]="getPasswordStrength()">
+                <div class="strength-fill"></div>
+              </div>
+              <span class="strength-text">{{ getPasswordStrengthText() }}</span>
+            </div>
+          </div>
+
+          <!-- Campo para confirmar senha -->
+          <div
+            class="form-group"
+            [class.error]="
+              (f['confirmPassword'].invalid &&
+                (f['confirmPassword'].touched || f['confirmPassword'].dirty)) ||
+              (cadastroForm.hasError('mismatch') &&
+                f['confirmPassword'].touched)
+            "
+          >
+            <label for="confirmPassword">
+              <i class="fas fa-lock"></i> Confirmar senha*
+            </label>
+            <input
+              type="password"
+              id="confirmPassword"
+              formControlName="confirmPassword"
+              placeholder="Digite a mesma senha novamente"
+            />
+            <div
+              class="error-message"
+              *ngIf="
+                f['confirmPassword'].invalid &&
+                (f['confirmPassword'].touched || f['confirmPassword'].dirty)
+              "
+            >
+              <span *ngIf="f['confirmPassword'].errors?.['required']"
+                >Campo obrigatório</span
+              >
+            </div>
+            <div
+              class="error-message"
+              *ngIf="
+                cadastroForm.hasError('mismatch') &&
+                f['confirmPassword'].touched
+              "
+            >
+              <span>As senhas não coincidem</span>
+            </div>
+          </div>
+
+          <div class="optional-field">
+            <button
+              type="button"
+              class="toggle-button"
+              (click)="toggleEmailField()"
+            >
+              <i
+                class="fas"
+                [class.fa-plus]="!showEmailField"
+                [class.fa-minus]="showEmailField"
+              ></i>
+              {{
+                showEmailField
+                  ? "Remover e-mail"
+                  : "Adicionar e-mail (opcional)"
+              }}
+            </button>
+
+            <div
+              class="form-group"
+              *ngIf="showEmailField"
+              [class.error]="
+                f['email'].invalid && (f['email'].touched || f['email'].dirty)
+              "
+            >
+              <label for="email">
+                <i class="fas fa-envelope"></i> Seu e-mail
+              </label>
+              <input
+                type="email"
+                id="email"
+                formControlName="email"
+                placeholder="Ex: sua@loja.com"
+              />
+
+              <div
+                class="error-message"
+                *ngIf="
+                  f['email'].invalid && (f['email'].touched || f['email'].dirty)
+                "
+              >
+                <span *ngIf="f['email'].errors?.['email']"
+                  >E-mail inválido</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              class="next-button"
+              (click)="nextStep()"
+              [disabled]="
+                !f['name'].valid ||
+                !f['whatsapp'].valid ||
+                !f['password'].valid ||
+                !f['confirmPassword'].valid
+              "
+            >
+              Próximo <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Passo 2 - Dados da Loja -->
+        <div class="form-step" [class.active]="currentStep === 2">
+          <div
+            class="form-group"
+            [class.error]="
+              f['storeName'].invalid &&
+              (f['storeName'].touched || f['storeName'].dirty)
+            "
+          >
+            <label for="store-name">
+              <i class="fas fa-signature"></i> Nome da sua loja*
+            </label>
+            <div class="input-with-ai">
+              <input
+                type="text"
+                id="store-name"
+                formControlName="storeName"
+                placeholder="Ex: Doces da Maria"
+                (input)="onStoreNameChange()"
+              />
+              <button
+                type="button"
+                class="ai-suggestion-btn"
+                (click)="suggestCategory()"
+                [disabled]="!f['storeName'].valid"
+                title="Sugerir categoria baseada no nome"
+              >
+                <i class="fas fa-lightbulb"></i> Sugerir categoria
+              </button>
+            </div>
+            <div
+              class="error-message"
+              *ngIf="
+                f['storeName'].invalid &&
+                (f['storeName'].touched || f['storeName'].dirty)
+              "
+            >
+              <span *ngIf="f['storeName'].errors?.['required']"
+                >Campo obrigatório</span
+              >
+              <span *ngIf="f['storeName'].errors?.['minlength']"
+                >Mínimo 3 caracteres</span
+              >
+            </div>
+          </div>
+
+          <div
+            class="form-group"
+            [class.error]="
+              f['category'].invalid &&
+              (f['category'].touched || f['category'].dirty)
+            "
+          >
+            <label for="category">
+              <i class="fas fa-tag"></i> Categoria principal*
+              <span class="ai-tag" *ngIf="aiSuggestedCategory"
+                >Sugestão da IA</span
+              >
+            </label>
+
+            <!-- Loading enquanto carrega categorias -->
+            <div *ngIf="loadingCategories" class="loading-categories">
+              <i class="fas fa-spinner fa-spin"></i> Carregando categorias...
+            </div>
+
+            <select
+              id="category"
+              formControlName="category"
+              *ngIf="!loadingCategories"
+            >
+              <option value="">Escolha uma opção...</option>
+              <option
+                *ngFor="let cat of categories"
+                [value]="cat.pkCategoria"
+                [selected]="aiSuggestedCategory === cat.nome"
+              >
+                {{ cat.nome }}
+              </option>
+            </select>
+
+            <div
+              class="error-message"
+              *ngIf="
+                f['category'].invalid &&
+                (f['category'].touched || f['category'].dirty)
+              "
+            >
+              <span>Campo obrigatório</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="store-description">
+              <i class="fas fa-align-left"></i> Descrição da loja (opcional)<br />Uma
+              boa descrição ajuda seus clientes a entenderem melhor o que você
+              oferece
+            </label>
+            <div class="ai-assistance-box">
+              <div class="ai-actions">
+                <button
+                  type="button"
+                  class="ai-action-btn"
+                  (click)="generateDescription()"
+                  [disabled]="!f['storeName'].valid || !f['category'].valid"
+                >
+                  <i class="fas fa-magic"></i> Gerar descrição automática
+                </button>
+                <div class="ai-loading" *ngIf="generatingDescription">
+                  <i class="fas fa-spinner fa-spin"></i> Nossa IA está criando
+                  uma descrição...
+                </div>
+              </div>
+              <textarea
+                id="store-description"
+                formControlName="storeDescription"
+                rows="3"
+                placeholder="Exemplo: 'Confeitaria artesanal especializada em doces caseiros...'"
+              ></textarea>
+            </div>
+            <p class="ai-hint">
+              Deixe em branco se quiser que a IA crie para você
+            </p>
+          </div>
+
+          <div class="preview-box" *ngIf="f['storeName'].valid">
+            <h4><i class="fas fa-link"></i> Prévia do seu link:</h4>
+            <div class="url-preview">
+              pracinha.online/{{ generateSlug(cadastroForm.value.storeName) }}
+              <button type="button" class="edit-slug-btn" (click)="editSlug()">
+                <i class="fas fa-edit"></i> Personalizar
+              </button>
+            </div>
+            <div class="slug-edit-box" *ngIf="editingSlug">
+              <input
+                type="text"
+                [(ngModel)]="customSlug"
+                [ngModelOptions]="{ standalone: true }"
+                placeholder="digite-um-nome-personalizado"
+              />
+              <button type="button" class="save-slug-btn" (click)="saveSlug()">
+                Salvar
+              </button>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="back-button" (click)="prevStep()">
+              <i class="fas fa-arrow-left"></i> Voltar
+            </button>
+            <button
+              type="button"
+              class="next-button"
+              (click)="nextStep()"
+              [disabled]="!f['storeName'].valid || !f['category'].valid"
+            >
+              Próximo <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <div class="ai-assistance-section">
+            <div class="ai-help-card">
+              <h3><i class="fas fa-robot"></i> Assistente de Criação</h3>
+
+              <div class="ai-feature">
+                <div class="ai-feature-icon">
+                  <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="ai-feature-content">
+                  <h4>Sugestão Inteligente</h4>
+                  <p>
+                    Nossa IA analisa o nome da sua loja e sugere a melhor
+                    categoria automaticamente.
+                  </p>
+                </div>
+              </div>
+
+              <div class="ai-feature">
+                <div class="ai-feature-icon">
+                  <i class="fas fa-magic"></i>
+                </div>
+                <div class="ai-feature-content">
+                  <h4>Descrição Automática</h4>
+                  <p>
+                    Gere uma descrição profissional para sua loja com um clique.
+                  </p>
+                </div>
+              </div>
+
+              <div class="ai-feature">
+                <div class="ai-feature-icon">
+                  <i class="fas fa-link"></i>
+                </div>
+                <div class="ai-feature-content">
+                  <h4>Link Personalizado</h4>
+                  <p>
+                    Criamos automaticamente um link fácil de compartilhar com
+                    seus clientes.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-card">
+              <h3><i class="fas fa-eye"></i> Prévia da Sua Vitrine</h3>
+              <div class="preview-container">
+                <div class="preview-loading" *ngIf="generatingPreview">
+                  <i class="fas fa-spinner fa-spin"></i> Gerando visualização...
+                </div>
+                <div
+                  class="preview-content"
+                  *ngIf="!generatingPreview && f['storeName'].valid"
+                >
+                  <div
+                    class="preview-header"
+                    [style.backgroundColor]="getCategoryColor()"
+                  >
+                    <h3>{{ cadastroForm.value.storeName || "Sua Loja" }}</h3>
+                    <p>{{ cadastroForm.value.category || "Categoria" }}</p>
+                  </div>
+                  <div class="preview-body">
+                    <p class="preview-description">
+                      {{
+                        cadastroForm.value.storeDescription ||
+                          "Descrição profissional gerada automaticamente para sua loja..."
+                      }}
+                    </p>
+                    <div class="preview-actions">
+                      <div class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> Chamar no WhatsApp
+                      </div>
+                      <div class="visit-count">
+                        <i class="fas fa-users"></i> 0 visitas hoje
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="back-button" (click)="prevStep()">
+              <i class="fas fa-arrow-left"></i> Voltar
+            </button>
+            <button
+              type="button"
+              class="next-button"
+              (click)="nextStep()"
+              [disabled]="!f['storeName'].valid || !f['category'].valid"
+            >
+              Próximo <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Passo 3 - Confirmação -->
+        <div class="form-step" [class.active]="currentStep === 3">
+          <div class="confirmation-summary">
+            <h3><i class="fas fa-check-circle"></i> Confirme seus dados</h3>
+
+            <div class="summary-item">
+              <strong>Seu nome:</strong> {{ cadastroForm.value.name }}
+            </div>
+
+            <div class="summary-item">
+              <strong>WhatsApp:</strong> {{ cadastroForm.value.whatsapp }}
+            </div>
+
+            <div class="summary-item">
+              <strong>Senha:</strong>
+              {{ cadastroForm.value.password ? "******" : "Não definida" }}
+            </div>
+
+            <div class="summary-item" *ngIf="cadastroForm.value.email">
+              <strong>E-mail:</strong> {{ cadastroForm.value.email }}
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="summary-item">
+              <strong>Nome da loja:</strong> {{ cadastroForm.value.storeName }}
+            </div>
+
+            <div class="summary-item">
+              <strong>Categoria:</strong>
+              {{ getCategoriaNomeById(cadastroForm.value.category) }}
+            </div>
+
+            <div
+              class="summary-item"
+              *ngIf="cadastroForm.value.storeDescription"
+            >
+              <strong>Descrição:</strong>
+              {{ cadastroForm.value.storeDescription }}
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="back-button" (click)="prevStep()">
+              <i class="fas fa-arrow-left"></i> Voltar
+            </button>
+            <button type="submit" class="submit-button" [disabled]="loading">
+              <span *ngIf="!loading">
+                <i class="fas fa-check"></i> Confirmar cadastro
+              </span>
+              <span *ngIf="loading">
+                <i class="fas fa-spinner fa-spin"></i> Processando...
+              </span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>

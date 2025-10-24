@@ -1,0 +1,170 @@
+<app-header-admin></app-header-admin>
+
+<div class="container">
+  <div class="page-header">
+    <h2><i class="fas fa-tags"></i> Gerenciar Categorias</h2>
+    <p>Cadastre e gerencie as categorias dos produtos</p>
+  </div>
+
+  <!-- Formulário de Cadastro -->
+  <div class="card form-card">
+    <div class="card-header">
+      <h3>{{ editandoId ? "Editar Categoria" : "Nova Categoria" }}</h3>
+    </div>
+    <div class="card-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nomeCategoria">Nome da Categoria*</label>
+          <input
+            type="text"
+            id="nomeCategoria"
+            [(ngModel)]="nomeCategoria"
+            placeholder="Ex: Eletrônicos"
+            class="form-input"
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group full-width">
+          <label for="descricaoCategoria">Descrição (opcional)</label>
+          <textarea
+            id="descricaoCategoria"
+            [(ngModel)]="descricaoCategoria"
+            placeholder="Descreva a categoria..."
+            rows="2"
+            class="form-textarea"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="cadastrarCategoria()"
+        >
+          <i class="fas {{ editandoId ? 'fa-save' : 'fa-plus' }}"></i>
+          {{ editandoId ? "Atualizar" : "Cadastrar" }}
+        </button>
+
+        <button
+          *ngIf="editandoId"
+          type="button"
+          class="btn btn-secondary"
+          (click)="resetForm()"
+        >
+          <i class="fas fa-times"></i> Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra de Pesquisa -->
+  <div class="search-section">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input
+        type="text"
+        placeholder="🔍 Buscar categoria..."
+        [(ngModel)]="filtroBusca"
+        (input)="aplicarFiltros()"
+        class="search-input"
+      />
+    </div>
+    <div class="stats">
+      <span class="stat-item">
+        <i class="fas fa-list"></i> Total: {{ categorias.length }} categorias
+      </span>
+      <span class="stat-item" *ngIf="filtroBusca">
+        <i class="fas fa-filter"></i> Filtradas:
+        {{ categoriasFiltradas.length }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Mensagens de Status -->
+  <div *ngIf="errorMessage" class="alert alert-error">
+    <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+  </div>
+  <div *ngIf="successMessage" class="alert alert-success">
+    <i class="fas fa-check-circle"></i> {{ successMessage }}
+  </div>
+
+  <!-- Lista de Categorias -->
+  <div class="card table-card">
+    <div class="card-header">
+      <h3>Lista de Categorias</h3>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <i class="fas fa-spinner fa-spin"></i> Carregando categorias...
+    </div>
+
+    <div
+      *ngIf="!loading && categoriasFiltradas.length === 0"
+      class="empty-state"
+    >
+      <i class="fas fa-inbox"></i>
+      <p>Nenhuma categoria encontrada</p>
+    </div>
+
+    <div
+      *ngIf="!loading && categoriasFiltradas.length > 0"
+      class="table-responsive"
+    >
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th style="text-align: center">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let categoria of getPaginaAtual()">
+            <td class="name-cell">{{ categoria.nome }}</td>
+            <td class="description-cell">{{ categoria.descricao || "—" }}</td>
+            <td class="actions">
+              <button
+                class="btn btn-sm btn-edit"
+                (click)="editarCategoria(categoria)"
+              >
+                <i class="fas fa-edit"></i> Editar
+              </button>
+              <button
+                class="btn btn-sm btn-delete"
+                (click)="excluirCategoria(categoria.pkCategoria || 0)"
+              >
+                <i class="fas fa-trash"></i> Excluir
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Paginação -->
+    <div *ngIf="totalPaginas > 1" class="pagination">
+      <button
+        (click)="mudarPagina(paginaAtual - 1)"
+        [disabled]="paginaAtual === 1"
+        class="pagination-btn"
+      >
+        <i class="fas fa-chevron-left"></i> Anterior
+      </button>
+
+      <span class="pagination-info">
+        Página {{ paginaAtual }} de {{ totalPaginas }}
+      </span>
+
+      <button
+        (click)="mudarPagina(paginaAtual + 1)"
+        [disabled]="paginaAtual === totalPaginas"
+        class="pagination-btn"
+      >
+        Próxima <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</div>

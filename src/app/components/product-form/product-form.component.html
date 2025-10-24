@@ -1,0 +1,60 @@
+<form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form">
+  <h2>Cadastrar Novo Produto</h2>
+
+  <div class="form-group">
+    <label>Nome do Produto*</label>
+    <input type="text" formControlName="name" placeholder="Ex: Banana Frita" />
+    <small
+      *ngIf="
+        productForm.get('name')?.invalid && productForm.get('name')?.touched
+      "
+    >
+      Nome é obrigatório
+    </small>
+  </div>
+
+  <div class="form-group">
+    <label>Preço* (em BRL)</label>
+    <input
+      type="number"
+      formControlName="price"
+      step="0.01"
+      min="0"
+      placeholder="Ex: 9.99"
+    />
+    <small
+      *ngIf="
+        productForm.get('price')?.invalid && productForm.get('price')?.touched
+      "
+    >
+      Preço deve ser maior que zero
+    </small>
+  </div>
+
+  <div class="form-group">
+    <label>Descrição</label>
+    <textarea
+      formControlName="description"
+      placeholder="Descreva o produto (opcional)..."
+    ></textarea>
+  </div>
+
+  <div class="form-group">
+    <label>URL da Imagem*</label>
+    <input
+      type="text"
+      formControlName="imageUrl"
+      placeholder="Ex: https://exemplo.com/foto.jpg"
+    />
+    <small
+      *ngIf="
+        productForm.get('imageUrl')?.invalid &&
+        productForm.get('imageUrl')?.touched
+      "
+    >
+      URL é obrigatória
+    </small>
+  </div>
+
+  <button type="submit" [disabled]="productForm.invalid">Salvar Produto</button>
+</form>

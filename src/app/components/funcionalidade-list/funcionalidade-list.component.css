@@ -1,0 +1,322 @@
+.top-header {
+  background-color: #1e293b;
+  padding: 15px;
+  color: white;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+nav-container {
+  display: inline-block;
+}
+
+.navbar {
+  background-color: #334155;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.nav-list {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.nav-list>li {
+  position: relative;
+}
+
+.dropdown-toggle {
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  display: block;
+  cursor: pointer;
+}
+
+.dropdown-content,
+.dropdown-submenu-content {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #475569;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  min-width: 220px;
+  z-index: 1;
+}
+
+.dropdown-content a,
+.dropdown-submenu-content a {
+  padding: 10px;
+  color: white;
+  text-decoration: none;
+  display: block;
+  white-space: nowrap;
+}
+
+.dropdown:hover>.dropdown-content {
+  display: flex;
+}
+
+.dropdown-submenu {
+  position: relative;
+}
+
+.dropdown-submenu:hover>.dropdown-submenu-content {
+  display: flex;
+  left: 100%;
+  top: 0;
+  position: absolute;
+}
+
+.page-wrapper {
+  padding: 20px;
+}
+
+.page-title {
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filters input,
+.filters select {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+}
+
+.func-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.func-card {
+  background: white;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #3498db;
+}
+
+.func-card.child {
+  margin-left: 25px;
+  border-left-color: #2ecc71;
+}
+
+.func-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge {
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.descricao {
+  margin: 8px 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.func-meta {
+  display: flex;
+  gap: 15px;
+  font-size: 0.8rem;
+}
+
+.func-link {
+  color: #2980b9;
+  text-decoration: none;
+}
+
+.func-link:hover {
+  text-decoration: underline;
+}
+
+.pagination {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.container {
+  padding: 20px;
+}
+
+.filtros {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.filtros input,
+.filtros select {
+  padding: 5px;
+  font-size: 14px;
+}
+
+.tabela-funcionalidades {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela-funcionalidades th,
+.tabela-funcionalidades td {
+  border: 1px solid #ccc;
+  padding: 8px;
+}
+
+.tabela-funcionalidades th {
+  background-color: #f4f4f4;
+}
+
+
+
+
+
+
+
+
+.container {
+  padding: 20px;
+}
+
+.filters input {
+  width: 500px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.filters input:focus {
+  border-color: #3498db;
+  outline: none;
+}
+
+.func-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.func-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border-radius: 8px;
+  padding: 14px 18px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.func-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.func-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.func-id {
+  background: #3498db;
+  color: white;
+  font-weight: bold;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.func-info h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.func-info p {
+  margin: 3px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.url {
+  color: #888;
+}
+
+.func-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.tipo {
+  background: #2ecc71;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.app {
+  font-size: 13px;
+  font-weight: bold;
+  color: #34495e;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 5px;
+}
+
+.pagination button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  background: #f0f0f0;
+  cursor: pointer;
+}
+
+.pagination button.active {
+  background: #3498db;
+  color: white;
+}
+
+.pagination button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}

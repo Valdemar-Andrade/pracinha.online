@@ -1,0 +1,181 @@
+<div class="nova-vitrine-page">
+  <main class="nova-vitrine-main">
+    <div class="nova-vitrine-card">
+      <div class="card-header">
+        <h1><i class="fas fa-store-alt"></i> Nova Vitrine</h1>
+        <p class="subtitle">Preencha os dados da sua nova vitrine</p>
+      </div>
+
+      <form
+        class="nova-vitrine-form"
+        (ngSubmit)="onSubmit()"
+        [formGroup]="vitrineForm"
+      >
+        <!-- Passo 1 - Dados Básicos -->
+        <div class="form-step" [class.active]="currentStep === 1">
+          <div
+            class="form-group"
+            [class.error]="
+              f['nome'].invalid &&
+              (f['nome'].touched || f['nome'].dirty)
+            "
+          >
+            <label for="store-name">
+              <i class="fas fa-signature"></i> Nome da sua loja*
+            </label>
+            <div class="input-with-ai">
+              <input
+                type="text"
+                id="store-name"
+                formControlName="nome"
+                placeholder="Ex: Doces da Maria"
+              />
+              <button
+                type="button"
+                class="ai-suggestion-btn"
+                (click)="suggestCategory()"
+                [disabled]="!f['nome'].valid"
+              >
+                <i class="fas fa-lightbulb"></i> Sugerir categoria
+              </button>
+            </div>
+            <div
+              class="error-message"
+              *ngIf="
+                f['nome'].invalid && (f['nome'].touched || f['nome'].dirty)
+              "
+            >
+              <span *ngIf="f['nome'].errors?.['required']"
+                >Campo obrigatório</span
+              >
+              <span *ngIf="f['nome'].errors?.['minlength']"
+                >Mínimo 3 caracteres</span
+              >
+            </div>
+          </div>
+
+          <div
+            class="form-group"
+            [class.error]="
+              f['pkCategoria'].invalid &&
+              (f['pkCategoria'].touched || f['pkCategoria'].dirty)
+            "
+          >
+            <label for="category">
+              <i class="fas fa-tag"></i> Categoria principal*
+              <span class="ai-tag" *ngIf="aiSuggestedCategory"
+                >Sugestão da IA</span
+              >
+            </label>
+
+            <div class="loading-categories" *ngIf="loadingCategories">
+              <i class="fas fa-spinner fa-spin"></i> Carregando categorias...
+            </div>
+
+            <select
+              id="category"
+              formControlName="pkCategoria"
+              *ngIf="!loadingCategories"
+            >
+              <option value="">Escolha uma opção...</option>
+              <option *ngFor="let cat of categories" [value]="cat.pkCategoria">
+                {{ cat.nome }}
+              </option>
+            </select>
+
+            <div
+              class="error-message"
+              *ngIf="
+                f['pkCategoria'].invalid &&
+                (f['pkCategoria'].touched || f['pkCategoria'].dirty)
+              "
+            >
+              <span>Campo obrigatório</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="store-description">
+              <i class="fas fa-align-left"></i> Descrição da loja (opcional)<br />
+              Uma boa descrição ajuda seus clientes a entenderem melhor o que
+              você oferece
+            </label>
+            <div class="ai-assistance-box">
+              <div class="ai-actions">
+                <button
+                  type="button"
+                  class="ai-action-btn"
+                  (click)="generateDescription()"
+                  [disabled]="!f['nome'].valid || !f['pkCategoria'].valid"
+                >
+                  <i class="fas fa-magic"></i> Gerar descrição automática
+                </button>
+                <div class="ai-loading" *ngIf="generatingDescription">
+                  <i class="fas fa-spinner fa-spin"></i> Nossa IA está criando
+                  uma descrição...
+                </div>
+              </div>
+              <textarea
+                id="store-description"
+                formControlName="descricao"
+                rows="3"
+                placeholder="Exemplo: 'Confeitaria artesanal especializada em doces caseiros...'"
+              ></textarea>
+            </div>
+            <p class="ai-hint">
+              Deixe em branco se quiser que a IA crie para você
+            </p>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              class="next-button"
+              (click)="nextStep()"
+              [disabled]="!f['nome'].valid || !f['pkCategoria'].valid"
+            >
+              Próximo <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Passo 2 - Confirmação -->
+        <div class="form-step" [class.active]="currentStep === 2">
+          <div class="confirmation-summary">
+            <h3>
+              <i class="fas fa-check-circle"></i> Confirme os dados da vitrine
+            </h3>
+
+            <div class="summary-item">
+              <strong>Nome da loja:</strong> {{ vitrineForm.value.nome }}
+            </div>
+
+            <div class="summary-item">
+              <strong>Categoria:</strong>
+              {{ getCategoryNameById(vitrineForm.value.pkCategoria) }}
+            </div>
+
+            <div class="summary-item" *ngIf="vitrineForm.value.descricao">
+              <strong>Descrição:</strong>
+              {{ vitrineForm.value.descricao }}
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="back-button" (click)="prevStep()">
+              <i class="fas fa-arrow-left"></i> Voltar
+            </button>
+            <button type="submit" class="submit-button" [disabled]="loading">
+              <span *ngIf="!loading">
+                <i class="fas fa-check"></i> Criar Vitrine
+              </span>
+              <span *ngIf="loading">
+                <i class="fas fa-spinner fa-spin"></i> Processando...
+              </span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
